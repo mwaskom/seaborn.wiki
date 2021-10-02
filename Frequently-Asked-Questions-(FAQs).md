@@ -111,6 +111,14 @@ for ax in g.axes.flat:
         plt.bar_label(bars)
 ```
 
+## Why is seaborn imported as `sns`?
+
+This is an obscure reference to the [namesake](https://pbs.twimg.com/media/C3C6q1ZUYAALXX0.jpg) of the library, but you can also think of it as "seaborn name space".
+
+## Why is ggplot so much better than seaborn?
+
+Good question. I think it's because you get to use the word "geom" a lot, and it's fun to say. "Geom". "Geeeeeooom".
+
 ## Can I use seaborn in dark mode?
 
 TODO (use `plt.style.use("dark_background")` after `sns.set_theme` and maybe before `sns.set_palette`)
