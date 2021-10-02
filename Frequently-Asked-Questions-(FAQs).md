@@ -35,4 +35,6 @@ Two alternate patterns for installing with `pip` may also be more robust to this
 
 TODO (use `ax=` for axes-level and `g.figure` for figure-level).
 
-## How do I use seaborn in dark mode?
+## Can I use seaborn in dark mode?
+
+TODO (use `plt.style.use("dark_background")` after `sns.set_theme` and maybe before `sns.set_palette`)
