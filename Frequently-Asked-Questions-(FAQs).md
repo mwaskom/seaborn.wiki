@@ -1,0 +1,1 @@
+This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. Suggested topics are very welcome!
