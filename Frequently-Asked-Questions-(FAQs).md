@@ -91,7 +91,7 @@ TODO (wide/long form, etc.)
 
 ## Can I annotate bar plots with the value of the bar?
 
-No feature to do this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-does-figure-level-axes-level-mean) function:
+No feature to do this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-do-figure-level-and-axes-level-mean) function:
 
 ```python
 # Axes-level
