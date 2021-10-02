@@ -89,6 +89,28 @@ A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the 
 
 TODO (wide/long form, etc.)
 
+## Can I annotate bar plots with the value of the bar?
+
+No feature to do this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-does-figure-level-axes-level-mean) function:
+
+```python
+# Axes-level
+ax = sns.histplot(df, x="x_var")
+for bars in ax.containers:
+    plt.bar_label(bars)
+
+# Figure-level, one subplot
+g = sns.displot(df, x="x_var")
+for bars in g.ax.containers:
+    plt.bar_label(bars)
+
+# Figure-level, multiple subplots
+g = sns.displot(df, x="x_var", col="col_var)
+for ax in g.axes.flat:
+    for bars in ax.containers:
+        plt.bar_label(bars)
+```
+
 ## Can I use seaborn in dark mode?
 
 TODO (use `plt.style.use("dark_background")` after `sns.set_theme` and maybe before `sns.set_palette`)
