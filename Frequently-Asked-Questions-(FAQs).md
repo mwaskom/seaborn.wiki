@@ -58,24 +58,9 @@ If all you're doing is creating a plot with a single seaborn function call, this
 
 This is explained in more detail in the [seaborn user guide](https://seaborn.pydata.org/tutorial/function_overview.html) and in [this blog post](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b).
 
-## Why isn't seaborn drawing the plot where I tell it to?
-
-You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like 
-
-```python
-f, ax = plt.subplots()
-sns.catplot(..., ax=ax)
-```
-
-This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) gotcha. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and it should not be relied on.
-
-The way things currently work, you can either set up the matplotlib figure yourself, or you can use a figure-level function, but you can't do both at the same time.
-
-## How do I use seaborn with matplotlib subplots?
-
-TODO (use `ax=` for axes-level and `g.figure` for figure-level).
-
 ## What is a "categorical function"?
+
+Next to the figure-level/axis-level distinction, this concept is probably the second biggest source of confusing behavior.
 
 Several [seaborn functions](https://seaborn.pydata.org/tutorial/categorical.html) are referred to as categorical" because they are designed to support a use-case where either the x or y variable in a plot is categorical (that is, the variable takes a finite number of potentially non-numeric values).
 
@@ -85,13 +70,67 @@ But a [major gotcha](https://michaelwaskom.medium.com/three-common-seaborn-diffi
 
 A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the *option* to treat numeric variables as numeric in this set of functions, but the current behavior will almost certainly remain the default, so this is an important API wrinkle to understand.
 
-## How must I format my data?
+## Why isn't seaborn drawing the plot where I tell it to?
+
+You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like 
+
+```python
+f, ax = plt.subplots()
+sns.catplot(..., ax=ax)
+```
+
+This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) gotcha. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and it is not to be relied on.
+
+The way things currently work, you can either set up the matplotlib figure yourself, or you can use a figure-level function, but you can't do both at the same time.
+
+## How do I use seaborn with matplotlib's object-oriented interface?
+
+You prefer to use matplotlib's explicit or ["object-oriented"](https://matplotlib.org/stable/tutorials/introductory/lifecycle.html#a-note-on-the-object-oriented-api-vs-pyplot) interface, because it makes your code easier to reason about and maintain. But the object-orient interface consists of methods on matplotlib objects, whereas seaborn offers you independent functions.
+
+This is a case where it will be helpful to keep the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in mind.
+
+Axes-level functions can be used like any matplotlib axes method, but instead of calling `ax.func(...)`, you call `func(..., ax=ax)`. They also return the axes object (which they may have created, if no figure was currently active in matplotlib's global state). You can use the methods on that object to further customize the plot even if you didn't start with `plt.figure` or `plt.subplots`:
+
+```python
+ax = sns.histplot(...)
+ax.set(...)
+```
+
+Figure-level functions [can't be directed towards an existing figure](#why-isnt-seaborn-drawing-the-plot-where-i-tell-it-to), but they do store the matplotlib objects on the `FacetGrid` object that they return (which seaborn docs always assign to a variable named `g`).
+
+If your figure-level function created only one subplot, you can access it directly:
+
+```python
+g = sns.displot(...)
+g.ax.set(...)
+```
+
+For multiple subplots, you can either use `g.axes` (which is always a 2D array of axes) or `g.axes_dict` (which maps the row/col keys to the corresponding matplotlib object):
+
+```python
+g = sns.displot(..., col=...)
+for col, ax in g.axes_dict.items():
+    ax.set(...)
+```
+
+If you're batch-setting attributes on all subplots, use the `set` method on the `Grid` object itself rather than iterating over the individual axes:
+
+```python
+g = sns.displot(...)
+g.set(...)
+```
+
+To access the underlying matplotlib *figure*, use `g.figure` on seaborn > 0.11.2 or `g.fig` on any other version.
+
+## What does my data need to look like?
 
 TODO (wide/long form, etc.)
 
 ## Can I annotate bar plots with the bar values?
 
-Nothing that will this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-do-figure-level-and-axes-level-mean) function:
+You would like each bar to have a textual annotation that reports the value of its corresponding datapoint.
+
+Nothing like this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-do-figure-level-and-axes-level-mean) function:
 
 ```python
 # Axes-level
