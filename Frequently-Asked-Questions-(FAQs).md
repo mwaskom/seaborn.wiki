@@ -123,6 +123,10 @@ The way things currently work, you can either set up the matplotlib figure yours
 
 # Other customizations
 
+## Wait, I need to learn how to use matplotlib too?
+
+TODO (yep)
+
 ## How do I use seaborn with matplotlib's object-oriented interface?
 
 You prefer to use matplotlib's explicit or ["object-oriented"](https://matplotlib.org/stable/tutorials/introductory/lifecycle.html#a-note-on-the-object-oriented-api-vs-pyplot) interface, because it makes your code easier to reason about and maintain. But the object-orient interface consists of methods on matplotlib objects, whereas seaborn offers you independent functions.
