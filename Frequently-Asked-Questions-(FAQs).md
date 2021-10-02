@@ -27,7 +27,7 @@ In matplotlib, there is a distinction between *defining* a figure and *showing* 
 
 Most of the examples in the seaborn docs do not do this because there are multiple ways to avoid needing it. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called, so any figures will appear in a cell's outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
 
-## Why do I see something printed after every notebook cell?
+## Why is something printed after every notebook cell?
 
 You're using seaborn in a Jupyter notebook and every cell prints a statement like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.
 
