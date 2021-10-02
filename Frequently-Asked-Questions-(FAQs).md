@@ -27,8 +27,8 @@ This is probably not a `seaborn` problem, *per se*. If you have multiple Python 
 
 Two alternate patterns for installing with `pip` may also be more robust to this problem:
 
-- Invoke `pip` on the command line with `python -m pip install ...` rather than `pip install ...`
-- Use `%pip install ...` in a Jupyter notebook to install a package in the same place as the kernel
+- Invoke `pip` on the command line with `python -m pip install <package>` rather than `pip install <package>`
+- Use `%pip install <package>` in a Jupyter notebook to install it in the same place as the kernel
 
 ## I can't import seaborn even though it's definitely installed
 
