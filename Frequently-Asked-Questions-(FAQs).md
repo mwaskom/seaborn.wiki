@@ -50,7 +50,7 @@ In brief, all plotting functions in seaborn fall into one of two categories:
 This design is intended to satisfy two objectives:
 
 - seaborn should offer functions that are "drop-in" replacements for matplotlib methods
-- seaborn should be able to produce figures that show "faceted" relationships or marginal distributions on distinct subplots
+- seaborn should be able to produce figures that show "facets" or marginal distributions on distinct subplots
 
 The figure-level functions always combine one or more axes-level functions with a `Grid` object that manages the figure. So, for example, [`relplot`](https://seaborn.pydata.org/generated/seaborn.relplot.html) is a figure-level function that combines either [`scatterplot`](https://seaborn.pydata.org/generated/seaborn.scatterplot.html) or [`lineplot`](https://seaborn.pydata.org/generated/seaborn.lineplot.html) with a [`FacetGrid`](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html). [`jointplot`](https://seaborn.pydata.org/generated/seaborn.jointplot.html) is a figure-level function that can combine multiple different axes-level functions — [`scatterplot`](https://seaborn.pydata.org/generated/seaborn.scatterplot.html) and [`histplot`](https://seaborn.pydata.org/generated/seaborn.histplot.html) by default — with a [`JointGrid`](https://seaborn.pydata.org/generated/seaborn.jointgrid.html).
 
