@@ -44,7 +44,7 @@ You've encountered the term "figure-level" or "axes-level", maybe in the seaborn
 
 In brief, all plotting functions in seaborn fall into one of two categories:
 
-- "axes-level" functions, which plot onto a single subplot that may or may not already exist at the time the function is called
+- "axes-level" functions, which plot onto a single subplot that may or may not exist at the time the function is called
 - "figure-level" functions, which internally create a matplotlib figure, potentially including multiple subplots
 
 This design is intended to satisfy two objectives:
