@@ -1,4 +1,4 @@
-This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. Suggestions for topics to add are very welcome!
+This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. [Suggestions for topics to add](https://github.com/mwaskom/seaborn/issues/2672) are very welcome!
 
 ## I've installed seaborn, why can't I import it?
 
