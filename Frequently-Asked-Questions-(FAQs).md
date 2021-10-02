@@ -81,7 +81,7 @@ Several [seaborn functions](https://seaborn.pydata.org/tutorial/categorical.html
 
 At the time these functions were written, matplotlib did not have any direct support for non-numeric data types, so seaborn internally builds a mapping from unique values to 0-based integer indexes, which is what it passes to matplotlib. If your data are strings, that's great, and it more-or-less matches how [matplotlib now handles](https://matplotlib.org/stable/gallery/lines_bars_and_markers/categorical_variables.html) string-typed data.
 
-But a major gotcha is that these functions *always do this*, even if both the x and y variables are numeric. This gives rise to a number of confusing behaviors, especially when mixing categorical and non-categorical plots (e.g., a combo bar-and-line plot).
+But a [major gotcha](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b) is that these functions *always do this*, even if both the x and y variables are numeric. This gives rise to a number of confusing behaviors, especially when mixing categorical and non-categorical plots (e.g., a combo bar-and-line plot).
 
 A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the *option* to treat numeric variables as numeric in this set of functions, but the current behavior will almost certainly remain the default, so this is an important API wrinkle to understand.
 
