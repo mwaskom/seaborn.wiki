@@ -17,7 +17,7 @@ You've definitely [installed seaborn in the right place](#ive-installed-seaborn-
 
 Such errors usually indicate a problem with the way Python libraries are using compiled resources. Because seaborn is pure Python, it won't directly encounter these problems, but its dependencies (numpy, scipy, matplotlib and pandas) might. To fix the problem, you'll first need to read through the traceback and figure out which dependency was being imported at the time of the error. Then consult the installation documentation for the relevant package, which might have advice for getting an installation working on your specific system.
 
-The most common culprit of these issues is scipy, which has many compiled dependencies. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
+The most common culprit of these issues is scipy, which has many compiled components. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
 
 ## Why aren't my plots showing up?
 
