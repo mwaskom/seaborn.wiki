@@ -2,11 +2,19 @@ This is a collection of answers to questions that are commonly raised about `sea
 
 ## Why aren't my plots showing up?
 
-TODO (`plt.show` or equivalent).
+You're calling seaborn functions — maybe in an IDE with an integrated IPython console — and they are printing statements like `<AxesSubplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7fe0a963ec40>` but not showing any plots.
+
+In matplotlib, there is a distinction between *defining* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot.
+
+Most of the examples in the seaborn docs do not have this line because there are multiple ways to avoid needing it. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called after executing a cell, so any figures that were created will appear in outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
+
+## Why do I see `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x...>` after every notebook cell?
+
+TODO this is a REPL output.
 
 ## I've installed seaborn — why can't I import it?
 
-Some users encounter an issue where seaborn appears to successfully install, but it cannot be imported: `ModuleNotFoundError: No module named 'seaborn'`.
+It looks like you successfully installed seaborn by doing `pip install seaborn`, but it cannot be imported: you get `ModuleNotFoundError: No module named 'seaborn'` when you try.
 
 This is probably not a `seaborn` problem, *per se*. If you have multiple Python environments on your computer, it is possible that you did `pip install` in one environment and tried to import the library in another. On a unix system, you could check whether the terminal commands `which pip`, `which python`, and (if applicable) `which jupyter` point to the same `bin/` directory. If not, you'll need to sort out the definition of your `$PATH` variable.
 
@@ -18,3 +26,5 @@ Two alternate patterns for installing with `pip` may also be more robust to this
 ## How do I use seaborn with matplotlib subplots?
 
 TODO (use `ax=` for axes-level and `g.figure` for figure-level).
+
+## How do I use seaborn in dark mode?
