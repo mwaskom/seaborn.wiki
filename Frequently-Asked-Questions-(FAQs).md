@@ -38,7 +38,7 @@ Such errors usually indicate a problem with the way Python libraries are using c
 
 The most common culprit of these issues is scipy, which has many compiled dependencies. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
 
-## What does "figure-level", "axes-level" mean?
+## What do "figure-level", "axes-level" mean?
 
 You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.
 
