@@ -19,8 +19,7 @@ Jupyter notebooks will print the result of the final statement in the cell as pa
 - End every cell with a function that has no return value (e.g. `plt.show()`, which isn't needed but also causes no problems)
 - Add [cell metadata tags](https://nbformat.readthedocs.io/en/latest/format_description.html#cell-metadata), if you're converting the notebook to a different representation
 
-
-## I've installed seaborn — why can't I import it?
+## I've installed seaborn, why can't I import it?
 
 It looks like you successfully installed seaborn by doing `pip install seaborn`, but it cannot be imported: you get `ModuleNotFoundError: No module named 'seaborn'` when you try.
 
@@ -30,6 +29,14 @@ Two alternate patterns for installing with `pip` may also be more robust to this
 
 - Invoke `pip` on the command line with `python -m pip install ...` rather than `pip install ...`
 - Use `%pip install ...` in a Jupyter notebook to install a package in the same place as the kernel
+
+## I can't import seaborn even though it's definitely installed
+
+You've definitely [installed seaborn in the right place](#ive-installed-seaborn-why-cant-i-import-it), but importing it produces a long traceback and a confusing error message, perhaps something like `ImportError: DLL load failed: The specified module could not be found`.
+
+Such errors usually indicate a problem with the way Python libraries are using compiled resources. Because seaborn is pure Python, it won't directly encounter these problems, but its dependencies (numpy, scipy, matplotlib and pandas) might. To fix the problem, you'll first need to read through the traceback and figure out which dependency was being imported at the time of the error. Then consult the installation documentation for the relevant package, which might have advice for getting an installation working on your specific system.
+
+The most common culprit of these issues is scipy, which has many compiled dependencies. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
 
 ## How do I use seaborn with matplotlib subplots?
 
