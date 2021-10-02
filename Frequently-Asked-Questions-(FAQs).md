@@ -38,6 +38,26 @@ Such errors usually indicate a problem with the way Python libraries are using c
 
 The most common culprit of these issues is scipy, which has many compiled dependencies. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
 
+## What does "figure-level", "axes-level" mean?
+
+You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.
+
+In brief, all plotting functions in seaborn fall into one of two categories:
+
+- "axes-level" functions, which plot onto a single subplot that may or may not already exist at the time the function is called
+- "figure-level" functions, which internally create a matplotlib figure, potentially including multiple subplots
+
+This design is intended to satisfy two objectives:
+
+- seaborn should offer functions that are "drop-in" replacements for matplotlib methods
+- seaborn should be able to produce figures that show "faceted" relationships or marginal distributions on distinct subplots
+
+The figure-level functions always combine one or more axes-level functions with a `Grid` object that manages the figure. So, for example, [`relplot`](https://seaborn.pydata.org/generated/seaborn.relplot.html) is a figure-level function that combines either [`scatterplot`](https://seaborn.pydata.org/generated/seaborn.scatterplot.html) or [`lineplot`](https://seaborn.pydata.org/generated/seaborn.lineplot.html) with a [`FacetGrid`](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html). [`jointplot`](https://seaborn.pydata.org/generated/seaborn.jointplot.html) is a figure-level function that can combine multiple different axes-level functions — [`scatterplot`](https://seaborn.pydata.org/generated/seaborn.scatterplot.html) and [`histplot`](https://seaborn.pydata.org/generated/seaborn.histplot.html) by default — with a [`JointGrid`](https://seaborn.pydata.org/generated/seaborn.jointgrid.html).
+
+If all you're doing is creating a plot with a single seaborn function call, this is not something you need to worry much about. But it becomes relevant when you want to customize at a level beyond what the API of each function offers. It is also the source of various other points of confusion, so it is an important distinction at least broadly understand and keep in mind.
+
+This is explained in more detail in the [seaborn user guide](https://seaborn.pydata.org/tutorial/function_overview.html) and in [this blog post](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b).
+
 ## How do I use seaborn with matplotlib subplots?
 
 TODO (use `ax=` for axes-level and `g.figure` for figure-level).
