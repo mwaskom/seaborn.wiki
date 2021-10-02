@@ -79,7 +79,7 @@ TODO (use `ax=` for axes-level and `g.figure` for figure-level).
 
 Several [seaborn functions](https://seaborn.pydata.org/tutorial/categorical.html) are referred to as categorical" because they are designed to support a use-case where either the x or y variable in a plot is categorical (that is, the variable takes a finite number of potentially non-numeric values).
 
-At the time these functions were written, matplotlib did not have any direct support for non-numeric data types, so seaborn internally builds a mapping from unique values to 0-based integer indexes, which is what it passes to matplotlib. If your data are strings, that's great, and it more-or-less matches how [matplotlib now handles](https://matplotlib.org/stable/gallery/lines_bars_and_markers/categorical_variables.html) string-typed data.
+At the time these functions were written, matplotlib did not have any direct support for non-numeric data types. So seaborn internally builds a mapping from unique values in the data to 0-based integer indexes, which is what it passes to matplotlib. If your data are strings, that's great, and it more-or-less matches how [matplotlib now handles](https://matplotlib.org/stable/gallery/lines_bars_and_markers/categorical_variables.html) string-typed data.
 
 But a [major gotcha](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b) is that these functions *always do this*, even if both the x and y variables are numeric. This gives rise to a number of confusing behaviors, especially when mixing categorical and non-categorical plots (e.g., a combo bar-and-line plot).
 
