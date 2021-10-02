@@ -38,7 +38,7 @@ Such errors usually indicate a problem with the way Python libraries are using c
 
 The most common culprit of these issues is scipy, which has many compiled dependencies. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
 
-## What does "figure-level", "axes-level" mean?
+## What do "figure-level" and "axes-level" mean?
 
 You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.
 
@@ -67,7 +67,7 @@ f, ax = plt.subplots()
 sns.catplot(..., ax=ax)
 ```
 
-This is a [figure-level/axes-level](#what-does-figure-level-axes-level-mean) confusion. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and should not be relied on.
+This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) gotcha. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and should not be relied on.
 
 The way things currently work, you can either set up the matplotlib figure yourself, or use a seaborn figure-level function, but you can't do both at the same time.
 
