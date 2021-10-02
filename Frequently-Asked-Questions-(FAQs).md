@@ -29,9 +29,9 @@ Most of the examples in the seaborn docs do not do this because there are multip
 
 ## Why is something printed after every notebook cell?
 
-You're using seaborn in a Jupyter notebook and every cell prints a statement like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.
+You're using seaborn in a Jupyter notebook and every cell prints something like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.
 
-Jupyter notebooks will print the result of the final statement in the cell as part of its outputs, and seaborn's plotting functions return references to matplotlib or seaborn objects that contain the plot they created. If this is bothersome, you can suppress this output in a few ways:
+Jupyter notebooks will show the result of the final statement in the cell as part of its output, and seaborn's plotting functions return references to matplotlib or seaborn object that contains the plot they created. If this is bothersome, you can suppress this output in a few ways:
 
 - Always assign the result of the final statement to a variable (e.g. `ax = sns.histplot(...)`)
 - Add a semicolon to the end of the final statement (e.g. `sns.histplot(...);`)
@@ -89,9 +89,9 @@ A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the 
 
 TODO (wide/long form, etc.)
 
-## Can I annotate bar plots with the value of the bar?
+## Can I annotate bar plots with the bar values?
 
-No feature to do this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-do-figure-level-and-axes-level-mean) function:
+Nothing that will this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-do-figure-level-and-axes-level-mean) function:
 
 ```python
 # Axes-level
@@ -111,6 +111,16 @@ for ax in g.axes.flat:
         plt.bar_label(bars)
 ```
 
+## Can I use seaborn in dark mode?
+
+There's no direct support for this in seaborn, but matplotlib has a ["dark_background"](https://matplotlib.org/stable/gallery/style_sheets/dark_background.html) style-sheet that you could use, e.g.:
+
+```python
+sns.set_theme(style="ticks", rc=plt.style.library["dark_background"])
+```
+
+Note that "dark_background" changes the default color palette to "Set2", and that will override any palette you define in `set_theme`. If you'd rather use a seaborn (or any other) color palette, you'll have to call `sns.set_palette` separately. The default [seaborn palette](https://seaborn.pydata.org/tutorial/color_palettes.html#qualitative-color-palettes) ("deep") has poor contrast against a dark background, so you'd be better off using "muted", "bright", or "pastel.
+
 ## Why is seaborn imported as `sns`?
 
 This is an obscure reference to the [namesake](https://pbs.twimg.com/media/C3C6q1ZUYAALXX0.jpg) of the library, but you can also think of it as "seaborn name space".
@@ -118,7 +128,3 @@ This is an obscure reference to the [namesake](https://pbs.twimg.com/media/C3C6q
 ## Why is ggplot so much better than seaborn?
 
 Good question. I think it's because you get to use the word "geom" a lot, and it's fun to say. "Geom". "Geeeeeooom".
-
-## Can I use seaborn in dark mode?
-
-TODO (use `plt.style.use("dark_background")` after `sns.set_theme` and maybe before `sns.set_palette`)
