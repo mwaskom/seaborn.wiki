@@ -1,5 +1,7 @@
 This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. [Suggestions for topics to add](https://github.com/mwaskom/seaborn/issues/2672) are very welcome!
 
+# Difficulties getting started
+
 ## I've installed seaborn, why can't I import it?
 
 It looks like you successfully installed seaborn by doing `pip install seaborn`, but it cannot be imported: you get `ModuleNotFoundError: No module named 'seaborn'` when you try.
@@ -38,6 +40,12 @@ Jupyter notebooks will show the result of the final statement in the cell as par
 - End every cell with a function that has no return value (e.g. `plt.show()`, which isn't needed but also causes no problems)
 - Add [cell metadata tags](https://nbformat.readthedocs.io/en/latest/format_description.html#cell-metadata), if you're converting the notebook to a different representation
 
+## Why do the plots look kind of fuzzy in a Jupyter notebook?
+
+TODO (because of the dumb inline backend dpi default).
+
+# Two important concepts
+
 ## What do "figure-level" and "axes-level" mean?
 
 You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.
@@ -71,6 +79,18 @@ At the time these functions were written, matplotlib did not have any direct sup
 But a [major gotcha](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b) is that these functions *always do this*, even if both the x and y variables are numeric. This gives rise to a number of confusing behaviors, especially when mixing categorical and non-categorical plots (e.g., a combo bar-and-line plot).
 
 A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the *option* to treat numeric variables as numeric in this set of functions, but the current behavior will almost certainly remain the default, so this is an important API wrinkle to understand.
+
+# Specifying the data to plot
+
+## Does seaborn only work with pandas?
+
+TODO (no!)
+
+## How does my data need to be organized?
+
+TODO (wide/long form, etc.)
+
+# Customization and making complex figures
 
 ## How do I change the figure size?
 
@@ -139,18 +159,6 @@ g.set(...)
 ```
 
 To access the underlying matplotlib *figure*, use `g.figure` on seaborn > 0.11.2 or `g.fig` on any other version.
-
-## Why do seaborn plots look kind of fuzzy in a Jupyter notebook?
-
-TODO (because of the dumb inline backend dpi default).
-
-## Does seaborn only work with pandas?
-
-TODO (no!)
-
-## How does my data need to be organized?
-
-TODO (wide/long form, etc.)
 
 ## Can I annotate bar plots with the bar values?
 
