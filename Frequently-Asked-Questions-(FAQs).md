@@ -90,7 +90,7 @@ TODO (no!)
 
 TODO (wide/long form, etc.)
 
-# Customization and making complex figures
+# Figure layout problems
 
 ## How do I change the figure size?
 
@@ -120,6 +120,8 @@ sns.catplot(..., ax=ax)
 This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) gotcha. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and it is not to be relied on.
 
 The way things currently work, you can either set up the matplotlib figure yourself, or you can use a figure-level function, but you can't do both at the same time.
+
+# Other customizations
 
 ## How do I use seaborn with matplotlib's object-oriented interface?
 
@@ -162,8 +164,6 @@ To access the underlying matplotlib *figure*, use `g.figure` on seaborn > 0.11.2
 
 ## Can I annotate bar plots with the bar values?
 
-You would like each bar to have a textual annotation that reports the value of its corresponding datapoint.
-
 Nothing like this is built into seaborn, but matplotlib v3.4.0 added a [convenience function](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar_label.html) that makes it relatively easy. Here are a couple of recipes; note that you'll need to use a different approach depending on whether your bars come from a [figure-level or axes-level](#what-do-figure-level-and-axes-level-mean) function:
 
 ```python
@@ -193,6 +193,8 @@ sns.set_theme(style="ticks", rc=plt.style.library["dark_background"])
 ```
 
 Note that "dark_background" changes the default color palette to "Set2", and that will override any palette you define in `set_theme`. If you'd rather use a seaborn (or any other) color palette, you'll have to call `sns.set_palette` separately. The default [seaborn palette](https://seaborn.pydata.org/tutorial/color_palettes.html#qualitative-color-palettes) ("deep") has poor contrast against a dark background, so you'd be better off using "muted", "bright", or "pastel".
+
+# Common curiosities
 
 ## Why is seaborn imported as `sns`?
 
