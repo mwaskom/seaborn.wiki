@@ -157,7 +157,7 @@ for col, ax in g.axes_dict.items():
     ax.set(...)
 ```
 
-If you're batch-setting attributes on all subplots, use the `set` method on the `Grid` object itself rather than iterating over the individual axes:
+But if you're batch-setting attributes on all subplots, use the `set` method on the `Grid` object itself rather than iterating over the individual axes:
 
 ```python
 g = sns.displot(...)
