@@ -166,4 +166,4 @@ This is an obscure reference to the [namesake](https://pbs.twimg.com/media/C3C6q
 
 ## Why is ggplot so much better than seaborn?
 
-Good question. I think it's because you get to use the word "geom" a lot, and it's fun to say. "Geom". "Geeeeeooom".
+Good question. Probably because you get to use the word "geom" a lot, and it's fun to say. "Geom". "Geeeeeooom".
