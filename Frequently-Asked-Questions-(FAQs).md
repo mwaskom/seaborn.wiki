@@ -8,9 +8,17 @@ In matplotlib, there is a distinction between *defining* a figure and *showing* 
 
 Most of the examples in the seaborn docs do not have this line because there are multiple ways to avoid needing it. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called after executing a cell, so any figures that were created will appear in outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
 
-## Why do I see `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x...>` after every notebook cell?
+## Why do I see something printed after every notebook cell?
 
-TODO this is a REPL output.
+You're using seaborn in a Jupyter notebook and every cell prints a statement like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.
+
+Jupyter notebooks will print the result of the final statement in the cell as part of its outputs, and seaborn's plotting functions return references to matplotlib or seaborn objects that contain the plot they created. If this is bothersome, you can suppress this output in a few ways:
+
+- Always assign the result of the final statement to a variable (e.g. `ax = sns.histplot(...)`)
+- Add a semicolon to the end of the final statement (e.g. `sns.histplot(...);`)
+- End every cell with a function that has no return value (e.g. `plt.show()`, which isn't needed but also causes no problems)
+- Add [cell metadata tags](https://nbformat.readthedocs.io/en/latest/format_description.html#cell-metadata), if you're converting the notebook to a different representation
+
 
 ## I've installed seaborn — why can't I import it?
 
