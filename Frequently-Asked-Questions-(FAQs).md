@@ -21,11 +21,11 @@ The most common culprit of these issues is scipy, which has many compiled compon
 
 ## Why aren't my plots showing up?
 
-You're calling seaborn functions — maybe in an IDE with an integrated IPython console — and they are printing statements like `<AxesSubplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7fe0a963ec40>` but not showing any plots.
+You're calling seaborn functions — maybe in a terminal or IDE with an integrated IPython console — and they are printing statements like `<AxesSubplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7fe0a963ec40>` but not showing any plots.
 
-In matplotlib, there is a distinction between *defining* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot.
+In matplotlib, there is a distinction between *creating* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot.
 
-Most of the examples in the seaborn docs do not do this because there are multiple ways to avoid needing it. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called, so any figures will appear in a cell's outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
+Most of the examples in the seaborn docs do not do this because there are multiple ways to avoid having to. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called, so any figures will appear in a cell's outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
 
 ## Why is something printed after every notebook cell?
 
@@ -54,11 +54,13 @@ This design is intended to satisfy two objectives:
 
 The figure-level functions always combine one or more axes-level functions with a `Grid` object that manages the figure. So, for example, [`relplot`](https://seaborn.pydata.org/generated/seaborn.relplot.html) is a figure-level function that combines either [`scatterplot`](https://seaborn.pydata.org/generated/seaborn.scatterplot.html) or [`lineplot`](https://seaborn.pydata.org/generated/seaborn.lineplot.html) with a [`FacetGrid`](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html). [`jointplot`](https://seaborn.pydata.org/generated/seaborn.jointplot.html) is a figure-level function that can combine multiple different axes-level functions — [`scatterplot`](https://seaborn.pydata.org/generated/seaborn.scatterplot.html) and [`histplot`](https://seaborn.pydata.org/generated/seaborn.histplot.html) by default — with a [`JointGrid`](https://seaborn.pydata.org/generated/seaborn.jointgrid.html).
 
-If all you're doing is creating a plot with a single seaborn function call, this is not something you need to worry much about. But it becomes relevant when you want to customize at a level beyond what the API of each function offers. It is also the source of various other points of confusion, so it is an important distinction at least broadly understand and keep in mind.
+If all you're doing is creating a plot with a single seaborn function call, this is not something you need to worry too much about. But it becomes relevant when you want to customize at a level beyond what the API of each function offers. It is also the source of various other points of confusion, so it is an important distinction at least broadly understand and keep in mind.
 
 This is explained in more detail in the [seaborn user guide](https://seaborn.pydata.org/tutorial/function_overview.html) and in [this blog post](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b).
 
 ## What is a "categorical function"?
+
+You've seen this term a few times too, but don't grasp its significance.
 
 Next to the figure-level/axis-level distinction, this concept is probably the second biggest source of confusing behavior.
 
@@ -69,6 +71,22 @@ At the time these functions were written, matplotlib did not have any direct sup
 But a [major gotcha](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b) is that these functions *always do this*, even if both the x and y variables are numeric. This gives rise to a number of confusing behaviors, especially when mixing categorical and non-categorical plots (e.g., a combo bar-and-line plot).
 
 A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the *option* to treat numeric variables as numeric in this set of functions, but the current behavior will almost certainly remain the default, so this is an important API wrinkle to understand.
+
+## How do I change the figure size?
+
+You'd like your figures to be bigger or smaller or to have a different aspect ratio.
+
+This is going to be more complicated than you might hope, in part because there's multiple ways to change the figure size in matplotlib, and in part because of the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in seaborn.
+
+In matplotlib, you can usually set the default size for all figures with the [`figure.figsize` rcParam](https://matplotlib.org/stable/tutorials/introductory/customizing.html), and you can set the size of an individual figure when you create it (e.g. `plt.subplots(figsize=(w, h))`). If you're using an axes-level seaborn function, both of these will work as expected.
+
+Figure-level functions both ignore the default figure size in the `rcParams` and [parameterize the figure size differently](https://seaborn.pydata.org/tutorial/function_overview.html#specifying-figure-sizes). When calling a figure-level function, you can pass values to `height=` and `aspect=` to set (roughly) the size of each *subplot*. The advantage here is that the size of the figure automatically adapts when you add faceting variables. But it can be confusing.
+
+Fortunately, there's a consistent way to set the exact figure size in a function-independent manner. Instead of setting the figure size when the figure is created, modify it after you plot by calling `obj.figure.set_size_inches(...)`, where `obj` is either a matplotlib axes (usually assigned to `ax`) or a seaborn `FacetGrid` (usually assigned to `g`).
+
+(Note that `g.figure` exists only on seaborn >= 0.11.2; before that you'll have to access `g.fig`).
+
+Also, if you're making pngs (or in a Jupyter notebook), you can — perhaps surprisingly — scale all your plots up or down by changing the dpi (`figure.set_dpi(...)`).
 
 ## Why isn't seaborn drawing the plot where I tell it to?
 
@@ -122,7 +140,15 @@ g.set(...)
 
 To access the underlying matplotlib *figure*, use `g.figure` on seaborn > 0.11.2 or `g.fig` on any other version.
 
-## What does my data need to look like?
+## Why do seaborn plots look kind of fuzzy in a Jupyter notebook?
+
+TODO (because of the dumb inline backend dpi default).
+
+## Does seaborn only work with pandas?
+
+TODO (no!)
+
+## How does my data need to be organized?
 
 TODO (wide/long form, etc.)
 
