@@ -38,7 +38,7 @@ Such errors usually indicate a problem with the way Python libraries are using c
 
 The most common culprit of these issues is scipy, which has many compiled dependencies. Starting in seaborn version 0.12, scipy will become an optional dependency, which should help to reduce the frequency of these issues.
 
-## What do "figure-level", "axes-level" mean?
+## What does "figure-level", "axes-level" mean?
 
 You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.
 
@@ -57,6 +57,19 @@ The figure-level functions always combine one or more axes-level functions with 
 If all you're doing is creating a plot with a single seaborn function call, this is not something you need to worry much about. But it becomes relevant when you want to customize at a level beyond what the API of each function offers. It is also the source of various other points of confusion, so it is an important distinction at least broadly understand and keep in mind.
 
 This is explained in more detail in the [seaborn user guide](https://seaborn.pydata.org/tutorial/function_overview.html) and in [this blog post](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b).
+
+## Why isn't seaborn drawing the plot where I tell it to?
+
+You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like 
+
+```python
+f, ax = plt.subplots()
+sns.catplot(..., ax=ax)
+```
+
+This is a [figure-level/axes-level](#what-does-figure-level-axes-level-mean) confusion. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and should not be relied on.
+
+The way things currently work, you can either set up the matplotlib figure yourself, or use a seaborn figure-level function, but you can't do both at the same time.
 
 ## How do I use seaborn with matplotlib subplots?
 
