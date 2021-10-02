@@ -1,4 +1,4 @@
-This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. Suggested topics are very welcome!
+This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. Suggestions for topics to add are very welcome!
 
 ## Why aren't my plots showing up?
 
@@ -6,7 +6,7 @@ You're calling seaborn functions — maybe in an IDE with an integrated IPython
 
 In matplotlib, there is a distinction between *defining* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot.
 
-Most of the examples in the seaborn docs do not have this line because there are multiple ways to avoid needing it. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called after executing a cell, so any figures that were created will appear in outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
+Most of the examples in the seaborn docs do not do this because there are multiple ways to avoid needing it. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called, so any figures will appear in a cell's outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
 
 ## Why do I see something printed after every notebook cell?
 
