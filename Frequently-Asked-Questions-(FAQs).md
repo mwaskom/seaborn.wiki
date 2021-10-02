@@ -33,7 +33,7 @@ Most of the examples in the seaborn docs do not do this because there are multip
 
 You're using seaborn in a Jupyter notebook and every cell prints something like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.
 
-Jupyter notebooks will show the result of the final statement in the cell as part of its output, and seaborn's plotting functions return references to matplotlib or seaborn object that contains the plot they created. If this is bothersome, you can suppress this output in a few ways:
+Jupyter notebooks will show the result of the final statement in the cell as part of its output, and each of seaborn's plotting functions return a reference to the matplotlib or seaborn object that contain the plot. If this is bothersome, you can suppress this output in a few ways:
 
 - Always assign the result of the final statement to a variable (e.g. `ax = sns.histplot(...)`)
 - Add a semicolon to the end of the final statement (e.g. `sns.histplot(...);`)
