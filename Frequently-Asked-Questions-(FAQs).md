@@ -78,3 +78,7 @@ TODO (use `ax=` for axes-level and `g.figure` for figure-level).
 ## Can I use seaborn in dark mode?
 
 TODO (use `plt.style.use("dark_background")` after `sns.set_theme` and maybe before `sns.set_palette`)
+
+## How must I format my data?
+
+TODO (wide/long form, etc.)
