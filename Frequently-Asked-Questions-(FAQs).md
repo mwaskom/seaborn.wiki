@@ -96,7 +96,7 @@ TODO (wide/long form, etc.)
 
 You'd like your figures to be bigger or smaller or to have a different aspect ratio.
 
-This is going to be more complicated than you might hope, in part because there's multiple ways to change the figure size in matplotlib, and in part because of the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in seaborn.
+This is going to be more complicated than you might hope, in part because there are multiple ways to change the figure size in matplotlib, and in part because of the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in seaborn.
 
 In matplotlib, you can usually set the default size for all figures with the [`figure.figsize` rcParam](https://matplotlib.org/stable/tutorials/introductory/customizing.html), and you can set the size of an individual figure when you create it (e.g. `plt.subplots(figsize=(w, h))`). If you're using an axes-level seaborn function, both of these will work as expected.
 
