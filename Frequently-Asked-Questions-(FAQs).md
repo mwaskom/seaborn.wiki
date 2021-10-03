@@ -127,7 +127,7 @@ TODO (`sns.move_legend`)
 
 # Other customizations
 
-## How can I can customize <insert plot attribute here>
+## How can I can I change some aspect of the figure?
 
 TODO (matplotlib kwargs, matplotlib axes methods, or matplotlib artist attributes)
 
