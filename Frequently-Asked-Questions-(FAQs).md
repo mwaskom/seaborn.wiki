@@ -121,6 +121,10 @@ This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) g
 
 The way things currently work, you can either set up the matplotlib figure yourself, or you can use a figure-level function, but you can't do both at the same time.
 
+## How do I move the legend somewhere else?
+
+TODO (`sns.move_legend`)
+
 # Other customizations
 
 ## How can I can customize <insert plot attribute here>
