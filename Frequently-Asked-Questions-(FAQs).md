@@ -172,7 +172,7 @@ g = sns.displot(...)
 g.set(...)
 ```
 
-To access the underlying matplotlib *figure*, use `g.figure` on seaborn > 0.11.2 or `g.fig` on any other version.
+To access the underlying matplotlib *figure*, use `g.figure` on seaborn >= 0.11.2 or `g.fig` on any other version.
 
 ## Can I annotate bar plots with the bar values?
 
