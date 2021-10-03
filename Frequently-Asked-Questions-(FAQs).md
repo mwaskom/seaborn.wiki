@@ -123,6 +123,10 @@ The way things currently work, you can either set up the matplotlib figure yours
 
 # Other customizations
 
+## How can I can customize <insert plot attribute here>
+
+TODO (matplotlib kwargs, matplotlib axes methods, or matplotlib artist attributes)
+
 ## Wait, I need to learn how to use matplotlib too?
 
 TODO (yep)
