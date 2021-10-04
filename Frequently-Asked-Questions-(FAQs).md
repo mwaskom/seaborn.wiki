@@ -98,7 +98,7 @@ Generally speaking, no: seaborn is [quite flexible](https://seaborn.pydata.org/t
 
 In most cases, you can pass any vector-like type directly to `x`, `y`, or other plotting parameters. And you can pass a dictionary of vector types to `data` rather than a DataFrame, or use 2D array or even nested lists to plot in wide-form mode.
 
-There are a couple older functions (namely, `catplot` and `lmplot`) do require you to pass a pandas DataFrame. But at this point, they are the exception, and they will gain more flexibility over the next few release cycles.
+There are a couple older functions (namely, `catplot` and `lmplot`) that do require you to pass a pandas DataFrame. But at this point, they are the exception, and they will gain more flexibility over the next few release cycles.
 
 # Figure layout problems
 
