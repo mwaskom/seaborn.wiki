@@ -88,13 +88,17 @@ A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the 
 
 # Specifying the data to plot
 
-## Does seaborn only work with pandas?
-
-TODO (no!)
-
 ## How does my data need to be organized?
 
 TODO (wide/long form, etc.)
+
+## Does seaborn only work with pandas?
+
+Generally speaking, no: seaborn is [quite flexible](https://seaborn.pydata.org/tutorial/data_structure.html#options-for-visualizing-long-form-data) about how your dataset needs to be represented.
+
+In most cases, you can pass any vector-like type directly to `x`, `y`, or other plotting parameters. And you can pass a dictionary of vector types to `data` rather than a DataFrame, or use 2D array or even nested lists to plot in wide-form mode.
+
+There are a couple older functions (namely, `catplot` and `lmplot`) do require you to pass a pandas DataFrame. But at this point, they are the exception, and they will gain more flexibility over the next few release cycles.
 
 # Figure layout problems
 
