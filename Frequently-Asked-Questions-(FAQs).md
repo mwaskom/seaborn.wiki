@@ -1,6 +1,6 @@
 This is a collection of answers to questions that are commonly raised about `seaborn`. It may eventually be integrated into the docs. [Suggestions for topics to add](https://github.com/mwaskom/seaborn/issues/2672) are very welcome!
 
-# Difficulties getting started
+# Getting started
 
 ## I've installed seaborn, why can't I import it?
 
@@ -49,6 +49,10 @@ The default "inline" backend (defined by [IPython](https://github.com/ipython/ma
 You can increase the dpi for all plots by doing `plt.rcParams.update({"figure.dpi": 100})` or `sns.set_theme(..., rc={"figure.dpi": 100})`. Or, if you have a high pixel-density monitor, you can make your plots sharper by setting `%config InlineBackend.figure_format = "retina"`. This won't change the apparent size of your plots in a Jupyter interface, but they might appear very large in other contexts (i.e. on GitHub). And they will take up 4x the disk space.
 
 Alternatively, you can set `%config InlineBackend.figure_format = "svg"` to output [vector graphics](https://en.wikipedia.org/wiki/Vector_graphics) with "infinite resolution". The downside is that file size will now scale with the number and complexity of the artists in your plot and in some cases (e.g., a large scatterplot matrix) the load will impact browser responsiveness.
+
+## Is seaborn just "better-looking matplotlib"
+
+TODO (no, but it's fine if you use it that way)
 
 # Two important concepts
 
