@@ -4,7 +4,7 @@ This is a collection of answers to questions that are commonly raised about `sea
 
 ## I've installed seaborn, why can't I import it?
 
-It looks like you successfully installed seaborn by doing `pip install seaborn`, but it cannot be imported: you get `ModuleNotFoundError: No module named 'seaborn'` when you try.
+*It looks like you successfully installed seaborn by doing `pip install seaborn`, but it cannot be imported: you get `ModuleNotFoundError: No module named 'seaborn'` when you try.*
 
 This is probably not a `seaborn` problem, *per se*. If you have multiple Python environments on your computer, it is possible that you did `pip install` in one environment and tried to import the library in another. On a unix system, you could check whether the terminal commands `which pip`, `which python`, and (if applicable) `which jupyter` point to the same `bin/` directory. If not, you'll need to sort out the definition of your `$PATH` variable.
 
@@ -15,7 +15,7 @@ Two alternate patterns for installing with `pip` may also be more robust to this
 
 ## I can't import seaborn even though it's definitely installed
 
-You've definitely [installed seaborn in the right place](#ive-installed-seaborn-why-cant-i-import-it), but importing it produces a long traceback and a confusing error message, perhaps something like `ImportError: DLL load failed: The specified module could not be found`.
+*You've definitely [installed seaborn in the right place](#ive-installed-seaborn-why-cant-i-import-it), but importing it produces a long traceback and a confusing error message, perhaps something like `ImportError: DLL load failed: The specified module could not be found`.*
 
 Such errors usually indicate a problem with the way Python libraries are using compiled resources. Because seaborn is pure Python, it won't directly encounter these problems, but its dependencies (numpy, scipy, matplotlib and pandas) might. To fix the problem, you'll first need to read through the traceback and figure out which dependency was being imported at the time of the error. Then consult the installation documentation for the relevant package, which might have advice for getting an installation working on your specific system.
 
@@ -23,7 +23,7 @@ The most common culprit of these issues is scipy, which has many compiled compon
 
 ## Why aren't my plots showing up?
 
-You're calling seaborn functions — maybe in a terminal or IDE with an integrated IPython console — and they are printing statements like `<AxesSubplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7fe0a963ec40>` but not showing any plots.
+*You're calling seaborn functions — maybe in a terminal or IDE with an integrated IPython console — and they are printing statements like `<AxesSubplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7fe0a963ec40>` but not showing any plots.*
 
 In matplotlib, there is a distinction between *creating* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot.
 
@@ -31,7 +31,7 @@ Most of the examples in the seaborn docs do not do this because there are multip
 
 ## Why is something printed after every notebook cell?
 
-You're using seaborn in a Jupyter notebook and every cell prints something like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.
+*You're using seaborn in a Jupyter notebook and every cell prints something like `<AxesSuplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7f840e279c10>` before showing the plot.*
 
 Jupyter notebooks will show the result of the final statement in the cell as part of its output, and each of seaborn's plotting functions return a reference to the matplotlib or seaborn object that contain the plot. If this is bothersome, you can suppress this output in a few ways:
 
@@ -42,7 +42,7 @@ Jupyter notebooks will show the result of the final statement in the cell as par
 
 ## Why do the plots look fuzzy in a Jupyter notebook?
 
-You're not satisfied with the quality of the plots that seaborn produces, particularly in a Jupyter notebook.
+*You're not satisfied with the quality of the plots that seaborn produces, particularly in a Jupyter notebook.*
 
 The default "inline" backend (defined by [IPython](https://github.com/ipython/matplotlib-inline)) uses an unusually low dpi (["dots per inch"](https://en.wikipedia.org/wiki/Dots_per_inch)) for figure output. This is a space-saving measure: lower dpi figures take up less disk space. (Also, through a weird quirk of computer graphics, lower dpi inline graphics appear *physically* smaller. This is because they are represented as [PNGs](https://en.wikipedia.org/wiki/Portable_Network_Graphics), which do not exactly have a concept of resolution.) So one faces an economy/quality tradeoff.
 
@@ -54,7 +54,7 @@ Alternatively, you can set `%config InlineBackend.figure_format = "svg"` to outp
 
 ## What do "figure-level" and "axes-level" mean?
 
-You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.
+*You've encountered the term "figure-level" or "axes-level", maybe in the seaborn docs, StackOverflow answer, or GitHub thread, but you don't understand what it means.*
 
 In brief, all plotting functions in seaborn fall into one of two categories:
 
@@ -73,8 +73,6 @@ If all you're doing is creating a plot with a single seaborn function call, this
 This is explained in more detail in the [seaborn user guide](https://seaborn.pydata.org/tutorial/function_overview.html) and in [this blog post](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b).
 
 ## What is a "categorical function"?
-
-You've seen this term a few times too, but don't grasp its significance.
 
 Next to the figure-level/axis-level distinction, this concept is probably the second biggest source of confusing behavior.
 
@@ -104,8 +102,6 @@ There are a couple older functions (namely, `catplot` and `lmplot`) that do requ
 
 ## How do I change the figure size?
 
-You'd like your figures to be bigger or smaller or to have a different aspect ratio.
-
 This is going to be more complicated than you might hope, in part because there are multiple ways to change the figure size in matplotlib, and in part because of the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in seaborn.
 
 In matplotlib, you can usually set the default size for all figures with the [`figure.figsize` rcParam](https://matplotlib.org/stable/tutorials/introductory/customizing.html), and you can set the size of an individual figure when you create it (e.g. `plt.subplots(figsize=(w, h))`). If you're using an axes-level seaborn function, both of these will work as expected.
@@ -120,7 +116,7 @@ Also, if you're making pngs (or in a Jupyter notebook), you can — perhaps surp
 
 ## Why isn't seaborn drawing the plot where I tell it to?
 
-You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like 
+*You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like *
 
 ```python
 f, ax = plt.subplots()
@@ -147,9 +143,9 @@ TODO (yep)
 
 ## How do I use seaborn with matplotlib's object-oriented interface?
 
-You prefer to use matplotlib's explicit or ["object-oriented"](https://matplotlib.org/stable/tutorials/introductory/lifecycle.html#a-note-on-the-object-oriented-api-vs-pyplot) interface, because it makes your code easier to reason about and maintain. But the object-orient interface consists of methods on matplotlib objects, whereas seaborn offers you independent functions.
+*You prefer to use matplotlib's explicit or ["object-oriented"](https://matplotlib.org/stable/tutorials/introductory/lifecycle.html#a-note-on-the-object-oriented-api-vs-pyplot) interface, because it makes your code easier to reason about and maintain. But the object-orient interface consists of methods on matplotlib objects, whereas seaborn offers you independent functions.*
 
-This is a case where it will be helpful to keep the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in mind.
+This is another case where it will be helpful to keep the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in mind.
 
 Axes-level functions can be used like any matplotlib axes method, but instead of calling `ax.func(...)`, you call `func(..., ax=ax)`. They also return the axes object (which they may have created, if no figure was currently active in matplotlib's global state). You can use the methods on that object to further customize the plot even if you didn't start with `plt.figure` or `plt.subplots`:
 
