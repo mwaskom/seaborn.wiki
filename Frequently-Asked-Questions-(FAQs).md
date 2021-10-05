@@ -72,7 +72,7 @@ This is explained in more detail in the [seaborn user guide](https://seaborn.pyd
 
 ## What is a "categorical function"?
 
-Next to the figure-level/axis-level distinction, this concept is probably the second biggest source of confusing behavior.
+Next to the figure-level/axes-level distinction, this concept is probably the second biggest source of confusing behavior.
 
 Several [seaborn functions](https://seaborn.pydata.org/tutorial/categorical.html) are referred to as categorical" because they are designed to support a use-case where either the x or y variable in a plot is categorical (that is, the variable takes a finite number of potentially non-numeric values).
 
