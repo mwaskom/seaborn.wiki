@@ -212,6 +212,10 @@ sns.set_theme(style="ticks", rc=plt.style.library["dark_background"])
 
 Note that "dark_background" changes the default color palette to "Set2", and that will override any palette you define in `set_theme`. If you'd rather use a seaborn (or any other) color palette, you'll have to call `sns.set_palette` separately. The default [seaborn palette](https://seaborn.pydata.org/tutorial/color_palettes.html#qualitative-color-palettes) ("deep") has poor contrast against a dark background, so you'd be better off using "muted", "bright", or "pastel".
 
+## Can I access the results of seaborn's statistical transformations?
+
+TODO (nope)
+
 # Common curiosities
 
 ## Why is seaborn imported as `sns`?
