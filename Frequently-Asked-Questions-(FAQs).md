@@ -114,7 +114,7 @@ Also, if you're making pngs (or in a Jupyter notebook), you can — perhaps surp
 
 ## Why isn't seaborn drawing the plot where I tell it to?
 
-*You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like *
+*You've explicitly created a matplotlib figure with one or more subplots and tried to draw a seaborn plot on it, but you end up with an extra figure and a blank subplot. Perhaps your code looks something like*
 
 ```python
 f, ax = plt.subplots()
