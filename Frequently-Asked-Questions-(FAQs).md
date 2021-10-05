@@ -50,10 +50,6 @@ You can increase the dpi for all plots by doing `plt.rcParams.update({"figure.dp
 
 Alternatively, you can set `%config InlineBackend.figure_format = "svg"` to output [vector graphics](https://en.wikipedia.org/wiki/Vector_graphics) with "infinite resolution". The downside is that file size will now scale with the number and complexity of the artists in your plot and in some cases (e.g., a large scatterplot matrix) the load will impact browser responsiveness.
 
-## Is seaborn just "better-looking matplotlib"
-
-TODO (no, but it's fine if you use it that way)
-
 # Two important concepts
 
 ## What do "figure-level" and "axes-level" mean?
