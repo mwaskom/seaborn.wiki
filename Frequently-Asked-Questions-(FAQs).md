@@ -70,7 +70,7 @@ If all you're doing is creating a plot with a single seaborn function call, this
 
 This is explained in more detail in the [seaborn user guide](https://seaborn.pydata.org/tutorial/function_overview.html) and in [this blog post](https://michaelwaskom.medium.com/three-common-seaborn-difficulties-10fdd0cc2a8b).
 
-## What is a "categorical function"?
+## What is a "categorical plot" or "categorical function"?
 
 Next to the figure-level/axes-level distinction, this concept is probably the second biggest source of confusing behavior.
 
