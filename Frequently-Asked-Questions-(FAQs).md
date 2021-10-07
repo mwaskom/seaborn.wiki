@@ -42,7 +42,7 @@ Jupyter notebooks will show the result of the final statement in the cell as par
 
 ## Why do the plots look fuzzy in a Jupyter notebook?
 
-The default "inline" backend (defined by [IPython](https://github.com/ipython/matplotlib-inline)) uses an unusually low dpi (["dots per inch"](https://en.wikipedia.org/wiki/Dots_per_inch)) for figure output. This is a space-saving measure: lower dpi figures take up less disk space. (Also, through a weird quirk of computer graphics, lower dpi inline graphics appear *physically* smaller. This is because they are represented as [PNGs](https://en.wikipedia.org/wiki/Portable_Network_Graphics), which do not exactly have a concept of resolution.) So one faces an economy/quality tradeoff.
+The default "inline" backend (defined by [IPython](https://github.com/ipython/matplotlib-inline)) uses an unusually low dpi (["dots per inch"](https://en.wikipedia.org/wiki/Dots_per_inch)) for figure output. This is a space-saving measure: lower dpi figures take up less disk space. (Also, lower dpi inline graphics appear *physically* smaller because they are represented as [PNGs](https://en.wikipedia.org/wiki/Portable_Network_Graphics), which do not exactly have a concept of resolution.) So one faces an economy/quality tradeoff.
 
 You can increase the dpi for all plots by doing `plt.rcParams.update({"figure.dpi": 100})` or `sns.set_theme(..., rc={"figure.dpi": 100})`. Or, if you have a high pixel-density monitor, you can make your plots sharper by setting `%config InlineBackend.figure_format = "retina"`. This won't change the apparent size of your plots in a Jupyter interface, but they might appear very large in other contexts (i.e. on GitHub). And they will take up 4x the disk space.
 
