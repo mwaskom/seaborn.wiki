@@ -102,7 +102,7 @@ There are a couple older functions (namely, `catplot` and `lmplot`) that do requ
 
 This is going to be more complicated than you might hope, in part because there are multiple ways to change the figure size in matplotlib, and in part because of the [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) distinction in seaborn.
 
-In matplotlib, you can usually set the default size for all figures with the [`figure.figsize` rcParam](https://matplotlib.org/stable/tutorials/introductory/customizing.html), and you can set the size of an individual figure when you create it (e.g. `plt.subplots(figsize=(w, h))`). If you're using an axes-level seaborn function, both of these will work as expected.
+In matplotlib, you can usually set the default size for all figures with the `figure.figsize` [rcParam](https://matplotlib.org/stable/tutorials/introductory/customizing.html), and you can set the size of an individual figure when you create it (e.g. `plt.subplots(figsize=(w, h))`). If you're using an axes-level seaborn function, both of these will work as expected.
 
 Figure-level functions both ignore the default figure size in the `rcParams` and [parameterize the figure size differently](https://seaborn.pydata.org/tutorial/function_overview.html#specifying-figure-sizes). When calling a figure-level function, you can pass values to `height=` and `aspect=` to set (roughly) the size of each *subplot*. The advantage here is that the size of the figure automatically adapts when you add faceting variables. But it can be confusing.
 
