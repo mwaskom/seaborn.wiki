@@ -25,9 +25,9 @@ The most common culprit of these issues is scipy, which has many compiled compon
 
 *You're calling seaborn functions — maybe in a terminal or IDE with an integrated IPython console — and they are printing statements like `<AxesSubplot:>` or `<seaborn.axisgrid.FacetGrid at 0x7fe0a963ec40>` but not showing any plots.*
 
-In matplotlib, there is a distinction between *creating* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot.
+In matplotlib, there is a distinction between *creating* a figure and *showing* it, and in some cases it's necessary to explicitly call [`plt.show()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html) at the point when you want to see the plot. Because that command blocks by default and is not always desired (for instance, you may be executing a script that saves files to disk) seaborn does not deviate from standard matplotlib practice here.
 
-Most of the examples in the seaborn docs do not do this because there are multiple ways to avoid having to. In a Jupyter notebook with the "inline" (default), "notebook", or "widget" backends, `plt.show` is automatically called, so any figures will appear in a cell's outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
+Yet most of the examples in the seaborn docs do not have this line, because there are multiple ways to avoid needing it. In a Jupyter notebook with the "[inline](https://ipython.readthedocs.io/en/stable/interactive/plotting.html#id1)" (default) or "[widget](https://github.com/matplotlib/ipympl)" backends, `plt.show` is automatically called, so any figures will appear in a cell's outputs. You can also activate a more interactive experience by executing `%matplotlib` in any Jupyter or IPython interface or by calling `plt.ion()` anywhere in Python. Both methods will configure matplotlib to show or update the figure after every plotting command.
 
 ## Why is something printed after every notebook cell?
 
