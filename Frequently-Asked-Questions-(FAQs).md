@@ -74,7 +74,7 @@ This is explained in more detail in the [seaborn user guide](https://seaborn.pyd
 
 Next to the figure-level/axes-level distinction, this concept is probably the second biggest source of confusing behavior.
 
-Several [seaborn functions](https://seaborn.pydata.org/tutorial/categorical.html) are referred to as categorical" because they are designed to support a use-case where either the x or y variable in a plot is categorical (that is, the variable takes a finite number of potentially non-numeric values).
+Several [seaborn functions](https://seaborn.pydata.org/tutorial/categorical.html) are referred to as "categorical" because they are designed to support a use-case where either the x or y variable in a plot is categorical (that is, the variable takes a finite number of potentially non-numeric values).
 
 At the time these functions were written, matplotlib did not have any direct support for non-numeric data types. So seaborn internally builds a mapping from unique values in the data to 0-based integer indexes, which is what it passes to matplotlib. If your data are strings, that's great, and it more-or-less matches how [matplotlib now handles](https://matplotlib.org/stable/gallery/lines_bars_and_markers/categorical_variables.html) string-typed data.
 
@@ -124,6 +124,25 @@ sns.catplot(..., ax=ax)
 This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) gotcha. Figure-level functions always create their own figure, so you can't direct them towards an existing axes the way you can with axes-level functions. Most functions will warn you when this happens, suggest the appropriate axes-level function, and ignore the `ax=` parameter. A few older functions might put the plot where you want it (because they internally pass `ax` to their axes-level function) while still creating an extra figure. This latter behavior should be considered a bug, and it is not to be relied on.
 
 The way things currently work, you can either set up the matplotlib figure yourself, or you can use a figure-level function, but you can't do both at the same time.
+
+## Why cant't I draw a line over a bar/box/strip/violin plot?
+
+*You're trying to create a single plot using multiple seaborn functions, perhaps by drawing a `lineplot` or `regplot` over a `barplot`, `boxplot`, `stripplot`, or `violinplot`. You expect the line to go through the mean value for each box (etc.), but it doesn't seem to line up, or maybe it's all the way off to the side.*
+
+You are trying to combine a ["categorical plot"](#what-is-a-categorical-plot-or-categorical-function) with another plot type. If your `x` variable has numeric values, it seems like this should work. But recall: seaborn's categorical plots map unique values on the categorical axis to integer indexes. So if your data have unique `x` values of 1, 6, 20, 94, the corresponding plot elements will get drawn at 0, 1, 2, 3 (and the tick labels will be changed to represent the actual value).
+
+The line or regression plot doesn't know that this has happened, so it will use the actual numeric values, and the plots won't line up at all.
+
+As of now, there are two ways to work around this. In situations where you want to draw a line, you could use the (somewhat misleadingly named) [`pointplot`](https://seaborn.pydata.org/generated/seaborn.pointplot.html) function, which is also a "categorical" function and will use the same rules for drawing the plot. If this doesn't solve the problem (for one, it's not a visually flexibly as `lineplot`), you could implement the mapping from actual values to integer indexes yourself and draw the plot that way:
+
+```python
+sns.violinplot(data=df, x="x", y="y")
+
+unique_xs = list(sorted(df["x"].unique()))
+sns.lineplot(data=df, x=df["x"].map(unique_xs.index), "y")
+```
+
+This is something that will become easier in a planned future release, as it will be possible to make the categorical functions treat numeric data as numeric.
 
 ## How do I move the legend somewhere else?
 
