@@ -133,7 +133,7 @@ You are trying to combine a ["categorical plot"](#what-is-a-categorical-plot-or-
 
 The line or regression plot doesn't know that this has happened, so it will use the actual numeric values, and the plots won't line up at all.
 
-As of now, there are two ways to work around this. In situations where you want to draw a line, you could use the (somewhat misleadingly named) [`pointplot`](https://seaborn.pydata.org/generated/seaborn.pointplot.html) function, which is also a "categorical" function and will use the same rules for drawing the plot. If this doesn't solve the problem (for one, it's not a visually flexibly as `lineplot`), you could implement the mapping from actual values to integer indexes yourself and draw the plot that way:
+As of now, there are two ways to work around this. In situations where you want to draw a line, you could use the (somewhat misleadingly named) [`pointplot`](https://seaborn.pydata.org/generated/seaborn.pointplot.html) function, which is also a "categorical" function and will use the same rules for drawing the plot. If this doesn't solve the problem (for one, it's not as visually flexibly as `lineplot`), you could implement the mapping from actual values to integer indexes yourself and draw the plot that way:
 
 ```python
 sns.violinplot(data=df, x="x", y="y")
@@ -142,7 +142,7 @@ unique_xs = list(sorted(df["x"].unique()))
 sns.lineplot(data=df, x=df["x"].map(unique_xs.index), "y")
 ```
 
-This is something that will become easier in a planned future release, as it will be possible to make the categorical functions treat numeric data as numeric.
+This is something that will be easier in a planned future release, as it will become possible to make the categorical functions treat numeric data as numeric.
 
 ## How do I move the legend somewhere else?
 
