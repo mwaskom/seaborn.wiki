@@ -139,7 +139,7 @@ As of now, there are two ways to work around this. In situations where you want 
 sns.violinplot(data=df, x="x", y="y")
 
 unique_xs = list(sorted(df["x"].unique()))
-sns.lineplot(data=df, x=df["x"].map(unique_xs.index), "y")
+sns.lineplot(data=df, x=df["x"].map(unique_xs.index), y="y")
 ```
 
 This is something that will be easier in a planned future release, as it will become possible to make the categorical functions treat numeric data as numeric.
