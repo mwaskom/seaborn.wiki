@@ -125,7 +125,7 @@ This is a [figure-level/axes-level](#what-do-figure-level-and-axes-level-mean) g
 
 The way things currently work, you can either set up the matplotlib figure yourself, or you can use a figure-level function, but you can't do both at the same time.
 
-## Why cant't I draw a line over a bar/box/strip/violin plot?
+## Why can't I draw a line over a bar/box/strip/violin plot?
 
 *You're trying to create a single plot using multiple seaborn functions, perhaps by drawing a `lineplot` or `regplot` over a `barplot`, `boxplot`, `stripplot`, or `violinplot`. You expect the line to go through the mean value for each box (etc.), but it doesn't seem to line up, or maybe it's all the way off to the side.*
 
