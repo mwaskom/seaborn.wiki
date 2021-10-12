@@ -150,9 +150,15 @@ sns.lineplot(data=df, x=df["x"].map(unique_xs.index), y="y")
 
 This is something that will be easier in a planned future release, as it will become possible to make the categorical functions treat numeric data as numeric.
 
-## How do I move the legend somewhere else?
+## How do I move the legend?
 
-TODO (`sns.move_legend`)
+*When applying a semantic mapping to a plot, seaborn will automatically create a legend and add it to the figure. But the automatic choice of legend position is not always ideal.*
+
+On seaborn v0.11.2, use the [`move_legend`](https://seaborn.pydata.org/generated/seaborn.move_legend.html) function.
+
+On older versions, a common pattern was to call `ax.legend(loc=...)` after plotting. While this appears to move the legend, it actually *replaces* it with a new one, using any labeled artists that happen to be attached to the axes. This does not [consistently work](https://github.com/mwaskom/seaborn/issues/2280) across plot types. And it does not propagate the legend title or positioning tweaks that are used to format a multi-variable legend.
+
+The [`move_legend`](https://seaborn.pydata.org/generated/seaborn.move_legend.html) is actually more powerful than its name suggests, and it can be used to modify other [legend parameters](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.legend.html) (font size, handle length, etc.) as well.
 
 # Other customizations
 
