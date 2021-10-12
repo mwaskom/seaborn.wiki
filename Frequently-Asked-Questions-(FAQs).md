@@ -86,13 +86,19 @@ A [future release](https://github.com/mwaskom/seaborn/issues/2429) will add the 
 
 ## How does my data need to be organized?
 
-TODO (wide/long form, etc.)
+To get the most out of seaborn, your data should have a "long-form" or "tidy" representation. In a dataframe, [this means that](https://r4ds.had.co.nz/tidy-data.html#tidy-data) each variable has its own column, each observation has its own row, and each value has its own cell. With long-form data, you can succinctly and exactly specify a visualization by assigning variables in the dataset (columns) to roles in the plot.
+
+Data organization is a common stumbling block for beginners, in part because data are often not collected or stored in a long-form representation. Therefore, it is often necessary to [reshape](https://pandas.pydata.org/pandas-docs/stable/user_guide/reshaping.html) the data using pandas before plotting, and data reshaping is a complex undertaking that requires both a solid grasp of dataframe structure and knowledge of the pandas API.
+
+But while seaborn is *most* powerful when provided with long-form data, nearly every seaborn function will accept and plot "wide-form" data, which you can achieve by passing a dataset to seaborn's `data=` parameter without specifying any other plot variables (`x`, `y`, and so on). You'll be much more limited when using wide-form data: each function can make only one kind of wide-form plot. In most cases, seaborn tries to match what matplotlib or pandas would do with a dataset of the same structure. But while reshaping your data into long-form will give you substantially more flexibility, it can be helpful to take a quick look at your data very early in the process, and seaborn tries to make this possible.
+
+Understanding how your data should be represented — and how to get it that way if it starts out messy — is very important for making efficient and complete use of seaborn, and it is elaborated on at length in the [user-guide](http://seaborn.pydata.org/tutorial/data_structure.html).
 
 ## Does seaborn only work with pandas?
 
 Generally speaking, no: seaborn is [quite flexible](https://seaborn.pydata.org/tutorial/data_structure.html#options-for-visualizing-long-form-data) about how your dataset needs to be represented.
 
-In most cases, you can pass any vector-like type directly to `x`, `y`, or other plotting parameters. And you can pass a dictionary of vector types to `data` rather than a DataFrame, or use 2D array or even nested lists to plot in wide-form mode.
+In most cases, [long-form data](#how-does-my-data-need-to-be-organized) represented by multiple vector-like types can be passed directly to `x`, `y`, or other plotting parameters. Or you can pass a dictionary of vector types to `data` rather than a DataFrame. And when plotting with wide-form data, you can use a 2D numpy array or even nested lists to plot in wide-form mode.
 
 There are a couple older functions (namely, `catplot` and `lmplot`) that do require you to pass a pandas DataFrame. But at this point, they are the exception, and they will gain more flexibility over the next few release cycles.
 
