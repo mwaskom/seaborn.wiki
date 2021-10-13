@@ -247,6 +247,10 @@ TODO (nope)
 
 # Common curiosities
 
+## Why does the y axis for a KDE plot go above 1?
+
+TODO (density != probability)
+
 ## Why is seaborn imported as `sns`?
 
 This is an obscure reference to the [namesake](https://pbs.twimg.com/media/C3C6q1ZUYAALXX0.jpg) of the library, but you can also think of it as "seaborn name space".
