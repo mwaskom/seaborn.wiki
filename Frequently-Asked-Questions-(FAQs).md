@@ -241,17 +241,23 @@ sns.set_theme(style="ticks", rc=plt.style.library["dark_background"])
 
 Note that "dark_background" changes the default color palette to "Set2", and that will override any palette you define in `set_theme`. If you'd rather use a seaborn (or any other) color palette, you'll have to call `sns.set_palette` separately. The default [seaborn palette](https://seaborn.pydata.org/tutorial/color_palettes.html#qualitative-color-palettes) ("deep") has poor contrast against a dark background, so you'd be better off using "muted", "bright", or "pastel".
 
+# Statistical inquiries
+
 ## Can I access the results of seaborn's statistical transformations?
 
 TODO (nope)
 
-# Common curiosities
+## Can I show standard error instead of a confidence interval?
+
+TODO (not exactly [at this time](https://github.com/mwaskom/seaborn/pull/2407), but the 68% CI ≃ standard error)
 
 ## Why does the y axis for a KDE plot go above 1?
 
 *You've estimated a probability distribution for your data using [`kdeplot`](https://seaborn.pydata.org/generated/seaborn.kdeplot.html), but the y axis goes above 1. Aren't probabilities bounded by 1? Is this a bug?*
 
 This is not a bug, but it is a common confusion (about kernel density plots and probability distributions more broadly). A continuous probability distribution is defined by a [probability density function](https://en.wikipedia.org/wiki/Probability_density_function), which `kdeplot` estimates. The probability density function does **not** output *a probability*: a continuous random variable can take an infinite number of values, so the probability of observing any *specific* value is infinitely small. You can only talk meaningfully about the *relative* likelihood of observing one value over another, or the probability of observing a value that falls within some *range*. The probability of observing a value that falls within the complete range of possible values is 1; likewise, the probability density function is normalized so that the area under it (that is, the integral of the function) equals 1. If the range of likely values is small, the curve will have to go above 1 to make this possible.
+
+# Common curiosities
 
 ## Why is seaborn imported as `sns`?
 
