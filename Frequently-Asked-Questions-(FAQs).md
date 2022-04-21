@@ -144,7 +144,7 @@ As of now, there are two ways to work around this. In situations where you want 
 ```python
 sns.violinplot(data=df, x="x", y="y")
 
-unique_xs = list(sorted(df["x"].unique()))
+unique_xs = sorted(df["x"].unique())
 sns.lineplot(data=df, x=df["x"].map(unique_xs.index), y="y")
 ```
 
